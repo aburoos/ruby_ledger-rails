@@ -1,0 +1,23 @@
+<h1>Balance</h1>
+
+<%= form_with url: balance_reports_path, method: :get, local: true do %>
+  <%= text_field_tag :account, params[:account], placeholder: "Filter by account" %>
+  <%= submit_tag "Filter" %>
+<% end %>
+
+<table>
+  <thead>
+    <tr><th>Account</th><th>Amount</th></tr>
+  </thead>
+  <tbody>
+    <% @report.totals.sort.each do |account, by_commodity| %>
+      <% by_commodity.each do |commodity, qty| %>
+        <% next if qty.zero? %>
+        <tr>
+          <td><%= account %></td>
+          <td style="text-align:right"><%= RubyLedger::Amount.new(qty, commodity).to_s %></td>
+        </tr>
+      <% end %>
+    <% end %>
+  </tbody>
+</table>
